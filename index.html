@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата услуг компании</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="min-h-screen w-full flex items-center justify-center bg-gray-50 p-4">
+        <form class="w-full max-w-2xl space-y-4 bg-white p-6 rounded-xl shadow" id="payform-tbank" name="payform-tbank">
+            <input name="terminalkey" type="hidden" value="1706713136018" />
+            <input name="frame" type="hidden" value="true" />
+            <input name="language" type="hidden" value="ru" />
+            <input name="receipt" type="hidden" value="" />
+            <input name="order" type="hidden" />
+            <input name="phone" type="hidden" value="" />
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium" for="amount">Сумма заказа</label>
+                <input
+                    class="w-full h-10 px-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black"
+                    id="amount"
+                    name="amount"
+                    placeholder="Введите сумму"
+                    required
+                    type="number"
+                />
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-sm font-medium" for="description">Описание заказа</label>
+                <input
+                    class="w-full h-10 px-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black"
+                    id="description"
+                    name="description"
+                    placeholder="Описание заказа"
+                    type="text"
+                    value="Оплата заказа"
+                />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <label class="text-sm font-medium" for="name">ФИО плательщика</label>
+                    <input
+                        class="w-full h-10 px-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black"
+                        id="name"
+                        name="name"
+                        placeholder="Введите ФИО"
+                        type="text"
+                    />
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-medium" for="email">E-mail</label>
+                    <input
+                        class="w-full h-10 px-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black"
+                        id="email"
+                        name="email"
+                        placeholder="example@email.com"
+                        type="email"
+                    />
+                </div>
+            </div>
+
+            <details class="rounded-lg border border-gray-200">
+                <summary class="cursor-pointer list-none px-4 py-3 font-medium select-none flex items-center justify-between">
+                    Расширенные настройки
+                    <span class="text-sm text-gray-500">(необязательно)</span>
+                </summary>
+                <div class="p-4 pt-0 space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium" for="order">Номер заказа (Order)</label>
+                            <input
+                                class="w-full h-10 px-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black"
+                                id="order-visible"
+                                name="order-visible"
+                                placeholder="Напр.: 12345"
+                                type="text"
+                            />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium" for="customerKey">Customer Key</label>
+                            <input
+                                class="w-full h-10 px-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black"
+                                id="customerKey"
+                                name="customerKey"
+                                placeholder="Идентификатор покупателя"
+                                type="text"
+                            />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium" for="successURL">Success URL</label>
+                            <input
+                                class="w-full h-10 px-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black"
+                                id="successURL"
+                                name="successURL"
+                                placeholder="https://example.com/success"
+                                type="url"
+                            />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium" for="failURL">Fail URL</label>
+                            <input
+                                class="w-full h-10 px-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black"
+                                id="failURL"
+                                name="failURL"
+                                placeholder="https://example.com/fail"
+                                type="url"
+                            />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium" for="language-visible">Язык</label>
+                            <select id="language-visible" class="w-full h-10 px-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black">
+                                <option value="ru" selected>Русский</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium" for="taxation">Система налогообложения</label>
+                            <select id="taxation" class="w-full h-10 px-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-black">
+                                <option value="usn_income" selected>УСН Доходы</option>
+                                <option value="usn_income_outcome">УСН Доходы-Расходы</option>
+                                <option value="osn">ОСН</option>
+                                <option value="envd">ЕНВД</option>
+                                <option value="esn">ЕСХН</option>
+                                <option value="patent">Патент</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium flex items-center gap-2">
+                            <input id="use-items" type="checkbox" class="h-4 w-4" />
+                            Формировать чек из позиций (сумма считается автоматически)
+                        </label>
+                    </div>
+
+                    <div id="items-builder" class="hidden space-y-3">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="text-left text-gray-600">
+                                        <th class="py-2 pr-2">Название</th>
+                                        <th class="py-2 pr-2">Цена, ₽</th>
+                                        <th class="py-2 pr-2">Кол-во</th>
+                                        <th class="py-2 pr-2">Ед.</th>
+                                        <th class="py-2 pr-2">Объект</th>
+                                        <th class="py-2 pr-2">Метод</th>
+                                        <th class="py-2 pr-2">НДС</th>
+                                        <th class="py-2 pr-2"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="items-rows"></tbody>
+                            </table>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <button id="add-item" type="button" class="h-9 px-3 rounded-md border border-gray-300 hover:bg-gray-50">Добавить позицию</button>
+                            <div class="text-sm text-gray-700">Итого: <span id="items-total">0</span> ₽</div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <button class="w-full h-10 rounded-md bg-black text-white hover:bg-black/90 transition" type="submit">
+                Оплатить
+            </button>
+        </form>
+    </div>
+
+    <script src="https://securepay.tinkoff.ru/html/payForm/js/tinkoff_v2.js"></script>
+    <script>
+        (function () {
+            var form = document.getElementById('payform-tbank');
+            if (!form) return;
+
+            // Связь видимых контролов и реальных полей формы
+            var languageHidden = form.elements.namedItem('language');
+            var languageVisible = document.getElementById('language-visible');
+            if (languageHidden && languageVisible) {
+                languageVisible.addEventListener('change', function () {
+                    languageHidden.value = languageVisible.value;
+                });
+            }
+
+            var orderHidden = form.elements.namedItem('order');
+            var orderVisible = document.getElementById('order-visible');
+            if (orderHidden && orderVisible) {
+                orderVisible.addEventListener('input', function () {
+                    orderHidden.value = orderVisible.value;
+                });
+            }
+
+            // Конструктор позиций чека
+            var useItemsCheckbox = document.getElementById('use-items');
+            var itemsBuilder = document.getElementById('items-builder');
+            var itemsRows = document.getElementById('items-rows');
+            var itemsTotal = document.getElementById('items-total');
+            var addItemBtn = document.getElementById('add-item');
+
+            function createItemRow(item) {
+                var tr = document.createElement('tr');
+                tr.className = 'border-t';
+
+                var nameTd = document.createElement('td');
+                var nameInput = document.createElement('input');
+                nameInput.type = 'text';
+                nameInput.placeholder = 'Название';
+                nameInput.className = 'w-full h-9 px-2 rounded-md border border-gray-300';
+                nameInput.value = item && item.Name ? item.Name : '';
+                nameTd.className = 'py-2 pr-2';
+                nameTd.appendChild(nameInput);
+
+                var priceTd = document.createElement('td');
+                var priceInput = document.createElement('input');
+                priceInput.type = 'number';
+                priceInput.step = '0.01';
+                priceInput.placeholder = '0.00';
+                priceInput.className = 'w-28 h-9 px-2 rounded-md border border-gray-300';
+                priceInput.value = item && item.Price ? (item.Price / 100).toString() : '';
+                priceTd.className = 'py-2 pr-2';
+                priceTd.appendChild(priceInput);
+
+                var qtyTd = document.createElement('td');
+                var qtyInput = document.createElement('input');
+                qtyInput.type = 'number';
+                qtyInput.step = '0.001';
+                qtyInput.placeholder = '1';
+                qtyInput.className = 'w-24 h-9 px-2 rounded-md border border-gray-300';
+                qtyInput.value = item && item.Quantity ? String(item.Quantity) : '1';
+                qtyTd.className = 'py-2 pr-2';
+                qtyTd.appendChild(qtyInput);
+
+                var unitTd = document.createElement('td');
+                var unitInput = document.createElement('input');
+                unitInput.type = 'text';
+                unitInput.placeholder = 'шт';
+                unitInput.className = 'w-20 h-9 px-2 rounded-md border border-gray-300';
+                unitInput.value = item && item.MeasurementUnit ? item.MeasurementUnit : 'шт';
+                unitTd.className = 'py-2 pr-2';
+                unitTd.appendChild(unitInput);
+
+                var objTd = document.createElement('td');
+                var objSelect = document.createElement('select');
+                objSelect.className = 'w-40 h-9 px-2 rounded-md border border-gray-300';
+                var objectOptions = [
+                    ['commodity', 'товар'],
+                    ['excise', 'подакцизный товар'],
+                    ['job', 'работа'],
+                    ['service', 'услуга'],
+                    ['gambling_bet', 'ставка азартной игры'],
+                    ['gambling_prize', 'выигрыш азартной игры'],
+                    ['lottery', 'лотерейный билет'],
+                    ['lottery_prize', 'выигрыш лотереи'],
+                    ['intellectual_activity', 'результаты интеллектуальной деятельности'],
+                    ['payment', 'платёж'],
+                    ['agent_commission', 'агентское вознаграждение'],
+                    ['composite', 'составной предмет расчёта'],
+                    ['another', 'иной предмет расчёта']
+                ];
+                objectOptions.forEach(function (pair) {
+                    var opt = document.createElement('option');
+                    opt.value = pair[0]; opt.textContent = pair[1];
+                    objSelect.appendChild(opt);
+                });
+                objSelect.value = item && item.PaymentObject ? item.PaymentObject : 'commodity';
+                objTd.className = 'py-2 pr-2';
+                objTd.appendChild(objSelect);
+
+                var methodTd = document.createElement('td');
+                var methodSelect = document.createElement('select');
+                methodSelect.className = 'w-44 h-9 px-2 rounded-md border border-gray-300';
+                var methodOptions = [
+                    ['full_payment', 'полный расчет'],
+                    ['full_prepayment', 'предоплата 100%'],
+                    ['prepayment', 'предоплата'],
+                    ['advance', 'аванс'],
+                    ['partial_payment', 'частичный расчет и кредит'],
+                    ['credit', 'передача в кредит'],
+                    ['credit_payment', 'оплата кредита']
+                ];
+                methodOptions.forEach(function (pair) {
+                    var opt = document.createElement('option');
+                    opt.value = pair[0]; opt.textContent = pair[1];
+                    methodSelect.appendChild(opt);
+                });
+                methodSelect.value = item && item.PaymentMethod ? item.PaymentMethod : 'full_payment';
+                methodTd.className = 'py-2 pr-2';
+                methodTd.appendChild(methodSelect);
+
+                var vatTd = document.createElement('td');
+                var vatSelect = document.createElement('select');
+                vatSelect.className = 'w-32 h-9 px-2 rounded-md border border-gray-300';
+                ['none','vat0','vat5','vat7','vat10','vat20','vat105','vat107','vat110','vat120'].forEach(function(v){
+                    var opt = document.createElement('option');
+                    opt.value = v; opt.textContent = v;
+                    vatSelect.appendChild(opt);
+                });
+                vatSelect.value = item && item.Tax ? item.Tax : 'none';
+                vatTd.className = 'py-2 pr-2';
+                vatTd.appendChild(vatSelect);
+
+                var actionsTd = document.createElement('td');
+                actionsTd.className = 'py-2 pr-2';
+                var removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.textContent = 'Удалить';
+                removeBtn.className = 'h-9 px-3 rounded-md border border-red-300 text-red-700 hover:bg-red-50';
+                removeBtn.addEventListener('click', function(){
+                    tr.remove();
+                    updateTotals();
+                });
+                actionsTd.appendChild(removeBtn);
+
+                [nameTd, priceTd, qtyTd, unitTd, objTd, methodTd, vatTd, actionsTd].forEach(function(td){ tr.appendChild(td); });
+
+                [nameInput, priceInput, qtyInput, unitInput, objSelect, methodSelect, vatSelect].forEach(function(el){
+                    el.addEventListener('input', updateTotals);
+                    el.addEventListener('change', updateTotals);
+                });
+
+                return tr;
+            }
+
+            function normalizePaymentMethod(value){
+                var map = {
+                    'prepayment_partial': 'partial_payment',
+                    'prepayment_part': 'partial_payment',
+                    'prepayment_full': 'full_prepayment',
+                    'fullprepayment': 'full_prepayment',
+                    'prepayment': 'prepayment',
+                    'advance': 'advance',
+                    'full_payment': 'full_payment',
+                    'partial_payment': 'partial_payment',
+                    'credit': 'credit',
+                    'credit_payment': 'credit_payment'
+                };
+                return map[value] || 'full_payment';
+            }
+
+            function getItemsFromUI(){
+                var rows = Array.prototype.slice.call(itemsRows ? itemsRows.children : []);
+                return rows.map(function(tr){
+                    var inputs = tr.querySelectorAll('input,select');
+                    var name = inputs[0].value || 'Позиция';
+                    var priceRub = parseFloat(inputs[1].value || '0');
+                    var qty = parseFloat(inputs[2].value || '1');
+                    var unit = inputs[3].value || 'шт';
+                    var pObj = inputs[4].value || 'service';
+                    var pMethod = normalizePaymentMethod(inputs[5].value || 'full_payment');
+                    var tax = inputs[6].value || 'none';
+                    var priceKop = Math.round((isNaN(priceRub)?0:priceRub) * 100);
+                    var amountKop = Math.round(priceKop * (isNaN(qty)?1:qty));
+                    return {
+                        Name: name,
+                        Price: priceKop,
+                        Quantity: isNaN(qty)?1:qty,
+                        Amount: amountKop,
+                        PaymentMethod: pMethod,
+                        PaymentObject: pObj,
+                        Tax: tax,
+                        MeasurementUnit: unit
+                    };
+                });
+            }
+
+            function updateTotals(){
+                if (!useItemsCheckbox || !useItemsCheckbox.checked) return;
+                var items = getItemsFromUI();
+                var totalKop = items.reduce(function(sum, it){ return sum + (it.Amount || 0); }, 0);
+                if (itemsTotal) itemsTotal.textContent = (totalKop/100).toFixed(2);
+                var amountInput = form.elements.namedItem('amount');
+                if (amountInput) amountInput.value = (totalKop/100).toString();
+                persistState();
+            }
+
+            function ensureAtLeastOneRow(){
+                if (!itemsRows) return;
+                if (itemsRows.children.length === 0) {
+                    itemsRows.appendChild(createItemRow());
+                }
+            }
+
+            if (useItemsCheckbox && itemsBuilder && addItemBtn) {
+                useItemsCheckbox.addEventListener('change', function(){
+                    if (useItemsCheckbox.checked){
+                        itemsBuilder.classList.remove('hidden');
+                        ensureAtLeastOneRow();
+                        updateTotals();
+                    } else {
+                        itemsBuilder.classList.add('hidden');
+                    }
+                    persistState();
+                });
+                addItemBtn.addEventListener('click', function(){
+                    if (!itemsRows) return;
+                    itemsRows.appendChild(createItemRow());
+                    updateTotals();
+                });
+            }
+
+            // Persist UI state в localStorage
+            var STORAGE_KEY = 'tbank_form_state_v1';
+            function persistState(){
+                try {
+                    var state = {
+                        amount: (form.elements.namedItem('amount')||{}).value || '',
+                        description: (form.elements.namedItem('description')||{}).value || '',
+                        name: (form.elements.namedItem('name')||{}).value || '',
+                        email: (form.elements.namedItem('email')||{}).value || '',
+                        order: orderVisible ? orderVisible.value : '',
+                        language: languageVisible ? languageVisible.value : 'ru',
+                        customerKey: (document.getElementById('customerKey')||{}).value || '',
+                        successURL: (document.getElementById('successURL')||{}).value || '',
+                        failURL: (document.getElementById('failURL')||{}).value || '',
+                        taxation: (document.getElementById('taxation')||{}).value || 'usn_income',
+                        useItems: !!(useItemsCheckbox && useItemsCheckbox.checked),
+                        items: useItemsCheckbox && useItemsCheckbox.checked ? getItemsFromUI() : []
+                    };
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (_) {}
+            }
+            function restoreState(){
+                try {
+                    var raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    var s = JSON.parse(raw);
+                    var amountEl = form.elements.namedItem('amount'); if (amountEl) amountEl.value = s.amount || '';
+                    var descriptionEl = form.elements.namedItem('description'); if (descriptionEl) descriptionEl.value = s.description || '';
+                    var nameEl = form.elements.namedItem('name'); if (nameEl) nameEl.value = s.name || '';
+                    var emailEl = form.elements.namedItem('email'); if (emailEl) emailEl.value = s.email || '';
+                    if (orderVisible && orderHidden) { orderVisible.value = s.order || ''; orderHidden.value = s.order || ''; }
+                    if (languageVisible && languageHidden) { languageVisible.value = s.language || 'ru'; languageHidden.value = s.language || 'ru'; }
+                    var ck = document.getElementById('customerKey'); if (ck) ck.value = s.customerKey || '';
+                    var su = document.getElementById('successURL'); if (su) su.value = s.successURL || '';
+                    var fu = document.getElementById('failURL'); if (fu) fu.value = s.failURL || '';
+                    var tx = document.getElementById('taxation'); if (tx) tx.value = s.taxation || 'usn_income';
+                    if (useItemsCheckbox && itemsBuilder) {
+                        useItemsCheckbox.checked = !!s.useItems;
+                        if (s.useItems) {
+                            itemsBuilder.classList.remove('hidden');
+                            if (itemsRows) {
+                                itemsRows.innerHTML = '';
+                                (s.items||[]).forEach(function(it){ itemsRows.appendChild(createItemRow(it)); });
+                                if ((s.items||[]).length === 0) ensureAtLeastOneRow();
+                            }
+                            updateTotals();
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            form.addEventListener('input', persistState, { passive: true });
+            restoreState();
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                var descriptionInput = form.elements.namedItem('description');
+                var amountInput = form.elements.namedItem('amount');
+                var emailInput = form.elements.namedItem('email');
+                var phoneInput = form.elements.namedItem('phone');
+                var receiptInput = form.elements.namedItem('receipt');
+                var customerKeyInput = document.getElementById('customerKey');
+                var successURLInput = document.getElementById('successURL');
+                var failURLInput = document.getElementById('failURL');
+                var taxationSelect = document.getElementById('taxation');
+
+                if (receiptInput) {
+                    var emailVal = emailInput && emailInput.value ? emailInput.value.trim() : '';
+                    var phoneVal = phoneInput && phoneInput.value ? phoneInput.value.trim() : '';
+
+                    if (!emailVal && !phoneVal) {
+                        alert('Поле E-mail или Phone не должно быть пустым');
+                        return;
+                    }
+
+                    var useItems = useItemsCheckbox && useItemsCheckbox.checked;
+                    var items;
+                    if (useItems) {
+                        items = getItemsFromUI();
+                    } else {
+                        var amountNumber = Math.round(Number(amountInput && amountInput.value ? amountInput.value : 0) * 100);
+                        var descriptionVal = descriptionInput && descriptionInput.value ? descriptionInput.value : 'Оплата';
+                        items = [
+                            {
+                                Name: descriptionVal,
+                                Price: amountNumber,
+                                Quantity: 1.0,
+                                Amount: amountNumber,
+                                PaymentMethod: normalizePaymentMethod('full_payment'),
+                                PaymentObject: 'service',
+                                Tax: 'none',
+                                MeasurementUnit: 'шт'
+                            }
+                        ];
+                    }
+
+                    var receipt = {
+                        EmailCompany: 'pipsmster135@gmail.com',
+                        Taxation: taxationSelect ? taxationSelect.value : 'usn_income',
+                        FfdVersion: '1.2',
+                        Items: items
+                    };
+
+                    receiptInput.value = JSON.stringify(receipt);
+                }
+
+                // Доп. параметры, поддерживаемые формой тинькофф
+                if (customerKeyInput && customerKeyInput.value) {
+                    var ckHidden = form.querySelector('input[name="customerKey"]');
+                    if (!ckHidden){
+                        ckHidden = document.createElement('input');
+                        ckHidden.type = 'hidden';
+                        ckHidden.name = 'customerKey';
+                        form.appendChild(ckHidden);
+                    }
+                    ckHidden.value = customerKeyInput.value;
+                }
+                function setHidden(name, value){
+                    if (!value) return;
+                    var el = form.querySelector('input[name="'+name+'"]');
+                    if (!el){
+                        el = document.createElement('input');
+                        el.type = 'hidden';
+                        el.name = name;
+                        form.appendChild(el);
+                    }
+                    el.value = value;
+                }
+                setHidden('successURL', successURLInput && successURLInput.value);
+                setHidden('failURL', failURLInput && failURLInput.value);
+
+                if (typeof window.pay === 'function') {
+                    window.pay(form);
+                } else {
+                    alert('Ошибка инициализации платежной системы. Пожалуйста, перезагрузите страницу.');
+                }
+            });
+        })();
+    </script>
+</body>
